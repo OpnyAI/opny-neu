@@ -8,7 +8,7 @@
   --opny-surface: 255 255 255;
   --opny-border: 215 223 217;
   --opny-text: 27 45 42;
-  --opny-muted: 86 100 95;
+  --opny-muted: 71 87 81;
 
   --bg: var(--opny-bg);
   --fg: var(--opny-text);
@@ -22,7 +22,7 @@
   --elevated-light: var(--opny-surface);
   --elevated-dark: 31 31 34;
   --text-primary-light: var(--opny-text);
-  --text-secondary-light: 65 85 79;
+  --text-secondary-light: 54 72 66;
   --text-muted-light: var(--opny-muted);
   --text-primary-dark: 245 245 247;
   --text-secondary-dark: 210 210 215;
@@ -157,7 +157,7 @@ pre {
   }
 
   .lead-copy {
-    color: rgb(var(--opny-muted));
+    color: rgb(var(--text-secondary-light));
     font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
     letter-spacing: -0.015em;
     line-height: 1.65;
@@ -497,7 +497,7 @@ pre {
   align-items: center;
   min-height: 44px;
   font-size: 0.9375rem;
-  font-weight: 650;
+  font-weight: 600;
   color: rgb(var(--accent));
   text-decoration: underline;
   text-decoration-color: #95b8ac;
