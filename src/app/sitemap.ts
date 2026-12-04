@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { documentControlGuide } from "@/config/site";
+import { documentControlGuide, faqOverview } from "@/config/site";
 import { getStandardPage, standardPages, type StandardPageId } from "@/content/standard-pages";
 
 const baseUrl = "https://www.opny.ai";
@@ -8,7 +8,7 @@ const authenticTrustContentDate = "2026-11-23";
 const pages = [
   {
     path: "/",
-    lastModified: "2026-11-23",
+    lastModified: "2026-12-04",
     images: [
       `${baseUrl}/media/authentictrust/authentictrust-documents-evidence-1600x1000.jpg`,
       `${baseUrl}/media/authentictrust/authentictrust-risks-actions-1600x1000.jpg`,
@@ -78,6 +78,7 @@ const pages = [
     lastModified: authenticTrustContentDate,
   },
   { path: documentControlGuide.href, lastModified: "2026-12-04" },
+  { path: faqOverview.href, lastModified: "2026-12-04" },
   {
     path: "/ueber-opny",
     lastModified: authenticTrustContentDate,

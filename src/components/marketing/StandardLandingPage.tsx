@@ -110,7 +110,7 @@ export default function StandardLandingPage({ standardId }: { standardId: Standa
         <SectionIntro eyebrow="Produktumfang" title={`Was AuthenticTrust für ${page.standard.name} abbildet.`} text={page.scope} />
       </Region>
       <RelatedStandards currentId={standardId} />
-      <Region tone="surface">
+      <Region id="fragen" tone="surface" className="scroll-mt-20">
         <div className="mx-auto max-w-4xl">
           <SectionIntro eyebrow="Vor der Entscheidung" title={`Fragen zur Software für ${page.standard.name}.`} />
           <FaqList items={page.faqs} />

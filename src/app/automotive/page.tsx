@@ -292,7 +292,7 @@ export default function AutomotivePage() {
         </div>
       </Region>
 
-      <Region variant="light" tone="base">
+      <Region id="fragen" variant="light" tone="base" className="scroll-mt-20">
         <SectionIntro
           eyebrow="Kurz beantwortet"
           title="Fragen zur KI-Einführung bei Automotive-Zulieferern"

@@ -1,6 +1,49 @@
 export const authenticTrustDefinition =
   "AuthenticTrust ist die Software von Opny für Managementsysteme und Compliance – also für die nachvollziehbare Einhaltung von Vorgaben. Sie verbindet Anforderungen, Dokumente, Nachweise, Bewertungen und Maßnahmen in einem gemeinsamen Arbeitsraum.";
 
+export const authenticTrustCustomerQuestions = {
+  documentReview: {
+    id: "pruefnachweis",
+    question: "Kann ich mit AuthenticTrust einem Auditor nachweisen, dass ich meine Dokumente regelmäßig auf Aktualität geprüft habe?",
+  },
+  templates: {
+    id: "vorlagen",
+    question: "Sind in AuthenticTrust Dokumentvorlagen enthalten?",
+  },
+  completeness: {
+    id: "prueffristen",
+    question: "Prüft AuthenticTrust, ob alle meine Dokumente aktuell sind und ob ich nichts vergessen habe?",
+  },
+  setup: {
+    id: "managementsystem",
+    question: "Kann ich mit AuthenticTrust ein Managementsystem von Grund auf neu aufbauen?",
+  },
+  reporting: {
+    id: "management-reporting",
+    question: "Hat AuthenticTrust eine Report-Funktion für das Top-Management?",
+  },
+  standards: {
+    id: "normen",
+    question: "Für welche Normen eignet sich AuthenticTrust?",
+  },
+  ai: {
+    id: "ki-und-freigaben",
+    question: "Entscheidet die KI in AuthenticTrust über Freigaben oder Abweichungen?",
+  },
+  hosting: {
+    id: "datenstandort",
+    question: "Wo werden die Daten gespeichert?",
+  },
+  auditor: {
+    id: "auditorenzugang",
+    question: "Braucht mein externer Auditor ein eigenes Konto?",
+  },
+  languages: {
+    id: "sprachen",
+    question: "In welchen Sprachen ist AuthenticTrust verfügbar?",
+  },
+} as const;
+
 export const authenticTrustFaqs = [
   {
     question: "Was ist AuthenticTrust?",
@@ -42,24 +85,24 @@ export const authenticTrustFaqs = [
       "Fragen Sie eine persönliche Demo an. Wir zeigen den Zusammenhang von Anforderungen, Dokumenten, Nachweisen, Bewertungen und Maßnahmen und besprechen Ihre Standards und Arbeitsabläufe. Anschließend klären wir den passenden Umfang und die Konditionen. Die Anfrage ist keine Softwarebestellung.",
   },
   {
-    question: "Wie bereite ich die Unterlagen für ein externes Audit vor?",
+    question: authenticTrustCustomerQuestions.documentReview.question,
     answer:
-      "Stellen Sie für die ausgewählten Anforderungen die freigegebenen Dokumente und die zugeordneten Nachweise zusammen. Bei intern erstellten Dokumenten helfen Ihnen Version und Freigabe, die richtige Fassung zu finden. Wie Sie die Unterlagen anschließend mit der Prüfstelle teilen, klären Sie anhand des vereinbarten Prüfablaufs.",
+      "Ja. Bei intern erstellten Dokumenten können Sie nachvollziehen, welche Version geprüft wurde, wer zuständig war und wie die Freigabe entschieden wurde. Für das Audit stellen Sie die freigegebenen Dokumente und die zugeordneten Nachweise zusammen.",
   },
   {
-    question: "Gibt es Vorlagen für Richtlinien und Arbeitsanweisungen?",
+    question: authenticTrustCustomerQuestions.templates.question,
     answer:
-      "Das AuthenticTrust-Handbuch beschreibt Richtlinienvorlagen, aus denen Ihr Team bearbeitbare Entwürfe erstellt. Eine zuständige Person passt den Entwurf an Ihre Abläufe an und gibt das Dokument fachlich frei. Welche Vorlagen für Ihren Einsatz verfügbar sind, zeigen wir in der Demo.",
+      "Ja. Das Benutzerhandbuch beschreibt Richtlinienvorlagen, aus denen Ihr Team bearbeitbare Entwürfe erstellt. Die zuständige Person passt den Entwurf an Ihre Abläufe an und gibt das Dokument frei. Welche Vorlagen für Ihren Einsatz verfügbar sind, zeigen wir in der Demo.",
   },
   {
-    question: "Wie erkenne ich, welche Nachweise noch fehlen?",
+    question: authenticTrustCustomerQuestions.completeness.question,
     answer:
-      "Ordnen Sie vorhandene Unterlagen den passenden Anforderungen zu. Das regelbasierte Review hilft dabei, offene Punkte zu finden. Ihr Team prüft, ob die Unterlagen fachlich ausreichen. Für fehlende oder veraltete Nachweise können Sie eine Maßnahme mit Verantwortlichem und Termin festhalten.",
+      "AuthenticTrust hilft Ihnen, Prüftermine im Blick zu behalten und fehlende Angaben oder Nachweise im Compliance-Review zu finden. Ihr Team prüft, ob die Dokumente inhaltlich aktuell sind. Für fehlende oder veraltete Nachweise können Sie eine Maßnahme mit Verantwortlichem und Termin festhalten.",
   },
   {
-    question: "Was kann ich der Geschäftsführung zum Stand des Managementsystems zeigen?",
+    question: authenticTrustCustomerQuestions.reporting.question,
     answer:
-      "Für die Besprechung können Sie zeigen, welche Anforderungen bereits bearbeitet sind, wo Nachweise fehlen und welche Maßnahmen noch offen sind. Mit Zuständigkeit und Termin sieht die Geschäftsführung auch, welche Aufgaben laufen und wo das Team eine Entscheidung braucht.",
+      "Das Dashboard zeigt, welche Anforderungen bearbeitet sind, wo Nachweise fehlen und welche Maßnahmen noch offen sind. Das Benutzerhandbuch beschreibt außerdem eine Managementbewertung mit PDF-Protokoll. Die verfügbaren Auswertungen zeigen wir in der Demo.",
   },
 ];
 

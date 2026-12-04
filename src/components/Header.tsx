@@ -88,7 +88,7 @@ export default function Header() {
             <span className="sr-only">opny.ai</span>
           </Link>
 
-          <nav ref={navRef} className="site-header-desktop-nav hidden items-center gap-7 lg:flex">
+          <nav ref={navRef} aria-label="Hauptnavigation" className="site-header-desktop-nav hidden items-center gap-4 lg:flex xl:gap-7">
             {primaryNavigationLinks.map((n) => {
               const hasItems = "items" in n;
 

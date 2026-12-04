@@ -323,7 +323,7 @@ export default function KiImUnternehmenEinfuehrenPage() {
         </div>
       </Region>
 
-      <Region tone="surface">
+      <Region id="fragen" tone="surface" className="scroll-mt-20">
         <SectionIntro
           eyebrow="FAQ"
           title="Häufige Fragen zur KI-Einführung im Unternehmen"

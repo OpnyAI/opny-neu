@@ -6,7 +6,7 @@ import JsonLd from "@/components/marketing/JsonLd";
 import ClosingCta from "@/components/marketing/ClosingCta";
 import StandardsOverview from "@/components/marketing/StandardsOverview";
 import FaqList from "@/components/marketing/FaqList";
-import { companyCtas } from "@/config/site";
+import { companyCtas, faqOverview } from "@/config/site";
 import { authenticTrustHomeFaqs as faqs } from "@/content/authentictrust";
 import { createMetadata } from "@/lib/metadata";
 
@@ -378,6 +378,9 @@ export default function Home() {
             <h2>Ihre Fragen vor der Demo.</h2>
           </div>
           <FaqList items={faqs} />
+          <Link href={faqOverview.href} className="at-text-link mt-6">
+            Alle Fragen und Antworten
+          </Link>
         </div>
       </Region>
 

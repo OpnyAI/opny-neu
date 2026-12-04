@@ -331,7 +331,7 @@ export default function SolutionPage({
         </Region>
       ) : null}
 
-      <Region variant="light" tone="surface">
+      <Region id="fragen" variant="light" tone="surface" className="scroll-mt-20">
         <SectionIntro eyebrow="FAQ" title={`Häufige Fragen zu ${eyebrow}`} />
         <FaqList items={faqs} />
       </Region>

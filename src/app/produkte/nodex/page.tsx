@@ -269,7 +269,7 @@ export default function NodeXPage() {
 
       <CustomerVoice />
 
-      <Region>
+      <Region id="fragen" className="scroll-mt-20">
         <SectionIntro eyebrow="FAQ" title="Entscheidungsfragen zu NodeX" />
         <FaqList items={faqs} />
       </Region>

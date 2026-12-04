@@ -66,6 +66,7 @@ const titles: Record<string, string> = {
   "/loesungen/ki-schulungen-automotive": "KI-Schulungen | Opny",
   "/wissen/ki-im-unternehmen-einfuehren": "KI im Unternehmen einführen | Opny",
   "/wissen/dokumentenlenkung-audit": "Dokumentenlenkung im Audit | Opny",
+  "/faq": "Fragen und Antworten | Opny",
   "/impressum": "Impressum | Opny",
   "/datenschutz": "Datenschutz | Opny",
 };

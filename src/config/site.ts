@@ -33,6 +33,8 @@ export const documentControlGuide = {
   href: "/wissen/dokumentenlenkung-audit",
 } as const;
 
+export const faqOverview = { label: "Fragen und Antworten", href: "/faq" } as const;
+
 export const serviceNavigationLinks: readonly ServiceNavigationItem[] = [
   {
     label: "KI-Beratung für Unternehmen",
@@ -69,6 +71,7 @@ export const primaryNavigationLinks: readonly PrimaryNavigationLink[] = [
     href: "/loesungen",
     items: serviceNavigationLinks,
   },
+  faqOverview,
   { label: "Über Opny", href: "/ueber-opny" },
 ];
 
@@ -77,6 +80,7 @@ export const footerLinks = {
   solutions: serviceNavigationLinks,
   company: [
     { label: "Startseite", href: "/" },
+    faqOverview,
     { label: "Für Unternehmen", href: "/loesungen#zielgruppen" },
     { label: "Automotive-Zulieferer", href: "/automotive" },
     {
