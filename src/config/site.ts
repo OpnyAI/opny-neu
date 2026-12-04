@@ -24,7 +24,6 @@ export const companyCtas = {
   nodexInquiry: "/kontakt?interesse=NodeX%20Einsatz#anfrage",
   consultingInquiry: "/kontakt?interesse=KI-Beratung#anfrage",
   trainingInquiry: "/kontakt?interesse=KI-Schulung#anfrage",
-  authentictrustLogin: "https://authentictrust.app/login",
   contact: `mailto:${companyEmail}`,
 } as const;
 

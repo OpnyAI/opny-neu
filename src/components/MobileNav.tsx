@@ -19,7 +19,6 @@ type MobileNavProps = {
   onClose: () => void;
   links: MobileNavLink[];
   cta?: { label: string; href: string };
-  secondaryCta?: { label: string; href: string };
   returnFocusRef?: RefObject<HTMLButtonElement | null>;
 };
 
@@ -31,10 +30,6 @@ export default function MobileNav({
     label: "Erstgespräch anfragen",
     href: companyCtas.generalInquiry,
   },
-  secondaryCta = {
-    label: "Kontakt",
-    href: "/kontakt",
-  },
   returnFocusRef,
 }: MobileNavProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -42,13 +37,6 @@ export default function MobileNav({
   const [animateIn, setAnimateIn] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const pathname = usePathname();
-  const hasSecondaryInLinks = links.some(
-    (link) => link.href === secondaryCta.href,
-  );
-  const secondaryIsExternal =
-    secondaryCta.href.startsWith("mailto:") ||
-    secondaryCta.href.startsWith("tel:") ||
-    secondaryCta.href.startsWith("http");
   const handleClose = useCallback(() => {
     setOpenGroup(null);
     onClose();
@@ -315,7 +303,7 @@ export default function MobileNav({
             </ul>
           </nav>
 
-          <div className="mt-6 space-y-3">
+          <div className="mt-6">
             {cta.href.startsWith("mailto:") ||
             cta.href.startsWith("tel:") ||
             cta.href.startsWith("http") ? (
@@ -336,26 +324,6 @@ export default function MobileNav({
                 {cta.label}
               </Link>
             )}
-
-            {!hasSecondaryInLinks ? (
-              secondaryIsExternal ? (
-                <a
-                  href={secondaryCta.href}
-                  onClick={handleClose}
-                  className="button button-secondary w-full"
-                >
-                  {secondaryCta.label}
-                </a>
-              ) : (
-                <Link
-                  href={secondaryCta.href}
-                  onClick={handleClose}
-                  className="button button-secondary w-full"
-                >
-                  {secondaryCta.label}
-                </Link>
-              )
-            ) : null}
           </div>
 
           <div className="h-[max(12px,env(safe-area-inset-bottom))]" />

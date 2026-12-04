@@ -220,18 +220,7 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="site-header-desktop-actions relative z-[60] hidden items-center gap-4 lg:flex">
-            <Link
-              href={
-                isAuthenticTrustPath
-                  ? companyCtas.authentictrustLogin
-                  : "/kontakt"
-              }
-              className="text-sm text-text-muted-light hover:text-text-primary-light"
-              aria-current={pathname === "/kontakt" ? "page" : undefined}
-            >
-              {isAuthenticTrustPath ? "Anmelden" : "Kontakt"}
-            </Link>
+          <div className="site-header-desktop-actions relative z-[60] hidden items-center lg:flex">
             <Link
               href={primaryCta.href}
               prefetch={false}
@@ -275,11 +264,6 @@ export default function Header() {
         onClose={() => setMobileOpen(false)}
         links={[...primaryNavigationLinks]}
         cta={primaryCta}
-        secondaryCta={
-          isAuthenticTrustPath
-            ? { label: "Anmelden", href: companyCtas.authentictrustLogin }
-            : { label: "Kontakt", href: "/kontakt" }
-        }
         returnFocusRef={menuButtonRef}
       />
     </>
