@@ -28,6 +28,11 @@ export const companyCtas = {
   contact: `mailto:${companyEmail}`,
 } as const;
 
+export const documentControlGuide = {
+  label: "Dokumentenlenkung im Audit",
+  href: "/wissen/dokumentenlenkung-audit",
+} as const;
+
 export const serviceNavigationLinks: readonly ServiceNavigationItem[] = [
   {
     label: "KI-Beratung für Unternehmen",

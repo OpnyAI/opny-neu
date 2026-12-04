@@ -41,6 +41,26 @@ export const authenticTrustFaqs = [
     answer:
       "Fragen Sie eine persönliche Demo an. Wir zeigen den Zusammenhang von Anforderungen, Dokumenten, Nachweisen, Bewertungen und Maßnahmen und besprechen Ihre Standards und Arbeitsabläufe. Anschließend klären wir den passenden Umfang und die Konditionen. Die Anfrage ist keine Softwarebestellung.",
   },
+  {
+    question: "Wie bereite ich die Unterlagen für ein externes Audit vor?",
+    answer:
+      "Stellen Sie für die ausgewählten Anforderungen die freigegebenen Dokumente und die zugeordneten Nachweise zusammen. Bei intern erstellten Dokumenten helfen Ihnen Version und Freigabe, die richtige Fassung zu finden. Wie Sie die Unterlagen anschließend mit der Prüfstelle teilen, klären Sie anhand des vereinbarten Prüfablaufs.",
+  },
+  {
+    question: "Gibt es Vorlagen für Richtlinien und Arbeitsanweisungen?",
+    answer:
+      "Das AuthenticTrust-Handbuch beschreibt Richtlinienvorlagen, aus denen Ihr Team bearbeitbare Entwürfe erstellt. Eine zuständige Person passt den Entwurf an Ihre Abläufe an und gibt das Dokument fachlich frei. Welche Vorlagen für Ihren Einsatz verfügbar sind, zeigen wir in der Demo.",
+  },
+  {
+    question: "Wie erkenne ich, welche Nachweise noch fehlen?",
+    answer:
+      "Ordnen Sie vorhandene Unterlagen den passenden Anforderungen zu. Das regelbasierte Review hilft dabei, offene Punkte zu finden. Ihr Team prüft, ob die Unterlagen fachlich ausreichen. Für fehlende oder veraltete Nachweise können Sie eine Maßnahme mit Verantwortlichem und Termin festhalten.",
+  },
+  {
+    question: "Was kann ich der Geschäftsführung zum Stand des Managementsystems zeigen?",
+    answer:
+      "Für die Besprechung können Sie zeigen, welche Anforderungen bereits bearbeitet sind, wo Nachweise fehlen und welche Maßnahmen noch offen sind. Mit Zuständigkeit und Termin sieht die Geschäftsführung auch, welche Aufgaben laufen und wo das Team eine Entscheidung braucht.",
+  },
 ];
 
 export const authenticTrustHomeFaqs = authenticTrustFaqs.filter((_, index) =>

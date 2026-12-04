@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { documentControlGuide } from "@/config/site";
 import { getStandardPage, standardPages, type StandardPageId } from "@/content/standard-pages";
 
 const baseUrl = "https://www.opny.ai";
@@ -30,13 +31,13 @@ const pages = [
     const page = getStandardPage(id as StandardPageId);
     return {
       path: page.standard.href,
-      lastModified: authenticTrustContentDate,
+      lastModified: id === "iso27001" || id === "iso9001" ? "2026-12-04" : authenticTrustContentDate,
       images: [`${baseUrl}/media/authentictrust/${page.media.file}`],
     };
   }),
   {
     path: "/produkte/authentictrust",
-    lastModified: authenticTrustContentDate,
+    lastModified: "2026-12-04",
     images: [
       `${baseUrl}/media/authentictrust/authentictrust-dashboard-1600x1000.jpg`,
       `${baseUrl}/media/authentictrust/authentictrust-documents-evidence-1600x1000.jpg`,
@@ -76,6 +77,7 @@ const pages = [
     path: "/wissen/ki-im-unternehmen-einfuehren",
     lastModified: authenticTrustContentDate,
   },
+  { path: documentControlGuide.href, lastModified: "2026-12-04" },
   {
     path: "/ueber-opny",
     lastModified: authenticTrustContentDate,

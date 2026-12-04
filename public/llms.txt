@@ -12,6 +12,7 @@ AuthenticTrust und NodeX sind getrennte Produkte der Dachmarke Opny. Beratung un
 - [Automotive-Branchenlösung](https://www.opny.ai/automotive): Kontrollierte KI-Einführung für Automobilzulieferer und Automotive-Lieferanten
 - [KI-Governance Automotive](https://www.opny.ai/ki-governance-automotive): Inventar, Rollen, Richtlinien, Freigaben, technische Kontrollen und Nachweise
 - [Leitfaden: KI im Unternehmen einführen](https://www.opny.ai/wissen/ki-im-unternehmen-einfuehren): Sieben Schritte von der Use-Case-Auswahl über Daten, Governance und Pilot bis zu Schulung und kontrolliertem Betrieb
+- [Dokumentenlenkung im Audit](https://www.opny.ai/wissen/dokumentenlenkung-audit): Prüfungen und Freigaben nachvollziehbar dokumentieren, mit einem Beispiel für einen Prüfvermerk
 - [Produktübersicht](https://www.opny.ai/produkte): Abgrenzung zwischen AuthenticTrust und NodeX
 - [Über Opny](https://www.opny.ai/ueber-opny): Gründer- und Automotive-Erfahrung
 - [Kontakt](https://www.opny.ai/kontakt): Demo oder Erstgespräch anfragen

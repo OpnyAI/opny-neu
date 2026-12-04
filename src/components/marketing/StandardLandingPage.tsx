@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Region from "@/components/Region";
 import Button from "@/components/ui/Button";
 import Breadcrumbs from "./Breadcrumbs";
@@ -7,7 +8,7 @@ import ClosingCta from "./ClosingCta";
 import FaqList from "./FaqList";
 import JsonLd from "./JsonLd";
 import RelatedStandards from "./RelatedStandards";
-import { companyCtas } from "@/config/site";
+import { companyCtas, documentControlGuide } from "@/config/site";
 import { getStandardPage, type StandardPageId } from "@/content/standard-pages";
 import { siteUrl } from "@/lib/metadata";
 
@@ -113,6 +114,11 @@ export default function StandardLandingPage({ standardId }: { standardId: Standa
         <div className="mx-auto max-w-4xl">
           <SectionIntro eyebrow="Vor der Entscheidung" title={`Fragen zur Software für ${page.standard.name}.`} />
           <FaqList items={page.faqs} />
+          {(standardId === "iso27001" || standardId === "iso9001") && (
+            <Link className="at-text-link mt-6" href={documentControlGuide.href}>
+              {documentControlGuide.label} · Leitfaden mit Prüfvermerk
+            </Link>
+          )}
         </div>
       </Region>
       <Region spacing="compact">

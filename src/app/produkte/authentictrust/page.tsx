@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Region from "@/components/Region";
 import SectionIntro from "@/components/marketing/SectionIntro";
 import JsonLd from "@/components/marketing/JsonLd";
@@ -6,7 +7,7 @@ import StandardsOverview from "@/components/marketing/StandardsOverview";
 import ProductHero from "@/components/marketing/ProductHero";
 import ClosingCta from "@/components/marketing/ClosingCta";
 import FaqList from "@/components/marketing/FaqList";
-import { companyCtas } from "@/config/site";
+import { companyCtas, documentControlGuide } from "@/config/site";
 import {
   authenticTrustDefinition,
   authenticTrustFaqs,
@@ -314,6 +315,9 @@ export default function AuthenticTrustPage() {
             title="Häufige Fragen zu AuthenticTrust."
           />
           <FaqList items={authenticTrustFaqs} />
+          <Link className="at-text-link mt-6" href={documentControlGuide.href}>
+            {documentControlGuide.label} · Leitfaden mit Prüfvermerk
+          </Link>
         </div>
       </Region>
       <Region spacing="compact">
