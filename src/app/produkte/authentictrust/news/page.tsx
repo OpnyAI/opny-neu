@@ -2,7 +2,7 @@ import Link from "next/link";
 import Region from "@/components/Region";
 import Breadcrumbs from "@/components/marketing/Breadcrumbs";
 import JsonLd from "@/components/marketing/JsonLd";
-import { articles, displayDate, newsPath, trail } from "@/content/news";
+import { articles, displayDate, newsPath, readingMinutes, trail } from "@/content/news";
 import { createMetadata, siteUrl } from "@/lib/metadata";
 
 const title = "AuthenticTrust News zu TISAX, ISO und NIS2";
@@ -30,8 +30,8 @@ export default function NewsPage() {
       <Region tone="surface" spacing="compact">
         <div className="grid gap-6 md:grid-cols-2">
           {articles.map((a, i) => (
-            <article key={a.slug} className={`flex flex-col rounded-card border border-border-subtle-light p-6 sm:p-9 ${i === 0 ? "bg-[rgb(var(--opny-bg-alt))]" : "bg-bg-light"}`}>
-              <p className="text-sm font-semibold text-accent">{a.topic} · <time dateTime={a.updated ?? a.published}>{displayDate(a.updated ?? a.published)}</time></p>
+            <article key={a.slug} className={`min-w-0 flex flex-col [overflow-wrap:anywhere] rounded-card border border-border-subtle-light p-6 sm:p-9 ${i === 0 ? "bg-[rgb(var(--opny-bg-alt))]" : "bg-bg-light"}`}>
+              <p className="text-sm font-semibold text-accent">{a.topic} · <time dateTime={a.updated ?? a.published}>{displayDate(a.updated ?? a.published)}</time> · {readingMinutes(a)} Min.</p>
               <h2 className="mt-4 text-2xl font-semibold leading-tight"><Link className="hover:underline" href={newsPath + "/" + a.slug}>{a.title}</Link></h2>
               <p className="mb-6 mt-4 leading-relaxed text-text-muted-light">{a.summary}</p>
               <Link className="at-text-link mt-auto self-start" href={newsPath + "/" + a.slug} aria-label={"Beitrag lesen – " + a.title}>Beitrag lesen →</Link>
