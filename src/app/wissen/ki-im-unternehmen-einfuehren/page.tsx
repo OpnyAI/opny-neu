@@ -7,7 +7,7 @@ import FaqList from "@/components/marketing/FaqList";
 import JsonLd from "@/components/marketing/JsonLd";
 import MediaStage from "@/components/marketing/MediaStage";
 import SectionIntro from "@/components/marketing/SectionIntro";
-import { companyCtas } from "@/config/site";
+import { companyCtas, kiGuide, nodeBar } from "@/config/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
@@ -180,12 +180,13 @@ export default function KiImUnternehmenEinfuehrenPage() {
         <Breadcrumbs
           items={[
             { label: "Startseite", href: "/" },
-            { label: "KI im Unternehmen einführen", href: "/wissen/ki-im-unternehmen-einfuehren" },
+            { label: nodeBar.name, href: nodeBar.href },
+            kiGuide,
           ]}
         />
         <div className="mt-9 grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
-            <div className="eyebrow">Praxisleitfaden · Fachstand 28. Juli 2026</div>
+            <div className="eyebrow">NodeX · Praxisleitfaden · Fachstand 28. Juli 2026</div>
             <h1 className="display-lg mt-5 text-text-primary-light">
               KI im Unternehmen einführen.
               <span className="mt-2 block text-accent">
@@ -199,8 +200,8 @@ export default function KiImUnternehmenEinfuehrenPage() {
               von der ersten Aufgabe bis zum überprüfbaren Betrieb.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button href={companyCtas.consultingInquiry} variant="primary" theme="light">
-                Einführung besprechen
+              <Button href={nodeBar.href} variant="primary" theme="light">
+                NodeX ansehen
               </Button>
               <Button href="#sieben-schritte" variant="secondary" theme="light">
                 Sieben Schritte lesen

@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import NavigationItem from "./NavigationItem";
 import ProductNavigation from "./ProductNavigation";
 import MobileNav from "@/components/MobileNav";
-import { companyCtas, primaryNavigationLinks, standardLinks, trustBar, nodeBar, isNavigationSection, documentControlGuide } from "@/config/site";
+import { companyCtas, primaryNavigationLinks, standardLinks, trustBar, nodeBar, isNavigationSection, documentControlGuide, kiGuide } from "@/config/site";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -19,12 +19,13 @@ export default function Header() {
     pathname.startsWith("/produkte/authentictrust/") ||
     pathname === documentControlGuide.href ||
     standardLinks.some(({ href }) => pathname === href);
-  const product = pathname === nodeBar.href ? nodeBar
+  const isNodeXPath = pathname === nodeBar.href || pathname === kiGuide.href;
+  const product = isNodeXPath ? nodeBar
     : isAuthenticTrustPath && pathname !== "/" ? trustBar : null;
   const primaryCta =
     pathname === "/kontakt"
       ? { href: "#anfrage", label: "Zur Anfrage" }
-      : pathname === "/produkte/nodex"
+      : isNodeXPath
         ? { href: companyCtas.nodexInquiry, label: "NodeX besprechen" }
         : isAuthenticTrustPath
           ? { href: companyCtas.authentictrustDemo, label: "Demo anfragen" }

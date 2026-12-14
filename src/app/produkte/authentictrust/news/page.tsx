@@ -35,15 +35,6 @@ export default function NewsPage() {
     summary: "Wie belegen Sie eine Dokumentenprüfung? Zehn Fragen aus der Praxis und ein Beispiel für einen Prüfvermerk zeigen, wie Sie Freigaben nachvollziehbar machen.",
   });
 
-  entries.push({
-    title: "KI im Unternehmen einführen",
-    href: "/wissen/ki-im-unternehmen-einfuehren",
-    category: "KI",
-    format: "Leitfaden",
-    topic: "KI-Governance",
-    summary: "Sieben Schritte von der Auswahl einer geeigneten Aufgabe bis zum Einsatz im Team. Mit Fragen zu Daten, Freigaben und Schulung.",
-  });
-
   return (
     <main>
       <JsonLd data={{

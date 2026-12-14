@@ -78,7 +78,7 @@ const pages = [
   },
   {
     path: "/wissen/ki-im-unternehmen-einfuehren",
-    lastModified: authenticTrustContentDate,
+    lastModified: "2026-12-14",
   },
   { path: documentControlGuide.href, lastModified: "2026-12-04" },
   { path: faqOverview.href, lastModified: "2026-12-14" },

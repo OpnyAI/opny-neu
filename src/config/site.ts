@@ -37,7 +37,7 @@ export const faqOverview = { label: "Fragen und Antworten", href: "/faq" } as co
 const news = { label: "News & Fachartikel", href: "/produkte/authentictrust/news" };
 const standards = { label: "Normen und Vorgaben", href: "/produkte/authentictrust#standards" };
 const automotive = { label: "Automotive", href: "/automotive" };
-const kiGuide = { label: "KI im Unternehmen einführen", href: "/wissen/ki-im-unternehmen-einfuehren" };
+export const kiGuide = { label: "KI im Unternehmen einführen", href: "/wissen/ki-im-unternehmen-einfuehren" };
 const company = { label: "Über Opny", href: "/ueber-opny" };
 const contact = { label: "Kontakt", href: "/kontakt" };
 const comparison = { label: "Produkte vergleichen", href: "/produkte" };
@@ -77,7 +77,8 @@ export const primaryNavigationLinks: readonly PrimaryNavigationLink[] = [
     label: "Wissen", href: "/wissen",
     items: [
       { ...news, icon: "paper", detail: "Aktuelles zu Normen und Prüfungen" },
-      { label: "Leitfäden", href: news.href + "?format=Leitfaden", icon: "book", detail: "Schritt für Schritt zur Umsetzung" },
+      { label: "Compliance-Leitfäden", href: news.href + "?format=Leitfaden", icon: "book", detail: "Prüfungen und Nachweise vorbereiten" },
+      { ...kiGuide, icon: "book", detail: "NodeX-Leitfaden für die KI-Einführung" },
       { ...faqOverview, label: "Häufige Fragen (FAQ)", icon: "dialog", detail: "Produkte, Normen und KI-Einsatz" },
       { ...documentControlGuide, icon: "check", detail: "Prüfungen und Freigaben belegen" },
     ],
@@ -122,6 +123,7 @@ export const nodeBar = {
     { label: "Kundenstimmen", href: node + "#customer-voice-title" },
     { label: "Preise", href: node + "#preise" },
     { label: "FAQ", href: node + "#fragen" },
+    { label: "Leitfaden", href: kiGuide.href },
   ],
 };
 

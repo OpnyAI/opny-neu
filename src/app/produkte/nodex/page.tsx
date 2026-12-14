@@ -8,7 +8,7 @@ import CustomerVoice from "@/components/marketing/CustomerVoice";
 import ClosingCta from "@/components/marketing/ClosingCta";
 import FaqList from "@/components/marketing/FaqList";
 import { GovernanceControlLayerDiagram } from "@/components/diagrams/GovernanceControlLayerDiagram";
-import { companyCtas } from "@/config/site";
+import { companyCtas, kiGuide } from "@/config/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
@@ -262,6 +262,15 @@ export default function NodeXPage() {
             </article>
           ))}
         </div>
+      </Region>
+
+      <Region tone="surface" spacing="compact">
+        <SectionIntro
+          eyebrow="Praxisleitfaden"
+          title="KI im Unternehmen einführen"
+          text="Sieben Schritte von der ersten Aufgabe bis zum kontrollierten Betrieb. Der Leitfaden hilft Ihnen, Datenwege, Freigaben und Schulungen für den Pilotbetrieb zu planen."
+        />
+        <Link className="at-text-link mt-4" href={kiGuide.href}>Leitfaden zur KI-Einführung lesen →</Link>
       </Region>
 
       <CustomerVoice />

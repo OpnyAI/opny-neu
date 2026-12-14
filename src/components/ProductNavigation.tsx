@@ -39,7 +39,7 @@ export default function ProductNavigation({ product, path }: {
 
   const selected = path === product.href ? path + anchor
     : path.startsWith(product.href + "/news") ? product.href + "/news"
-    : path.endsWith("-software") ? product.href + "#standards" : "";
+    : path.endsWith("-software") ? product.href + "#standards" : path;
 
   return (
     <nav ref={ref} aria-label={product.name} className="product-bar" onKeyDown={event => {
