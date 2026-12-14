@@ -13,7 +13,7 @@ export default function RelatedStandards({ currentId }: { currentId: string }) {
       />
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {authenticTrustStandards.filter((item) => item.id !== currentId).map((item) => (
-          <li key={item.id} className="min-w-0 rounded-card border border-border-subtle-light bg-bg-light p-5">
+          <li key={item.id} className="link-card min-w-0 rounded-card border border-border-subtle-light bg-bg-light p-5">
             <Link href={item.href} className="at-text-link">{item.name}</Link>
             <p className="mt-2 text-sm leading-relaxed text-text-muted-light">{item.topic}</p>
             <p className="mt-2 text-sm font-medium text-accent">{item.coverage}</p>

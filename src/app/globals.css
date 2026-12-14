@@ -67,8 +67,6 @@
 html {
   color-scheme: light;
   max-width: 100%;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -76,7 +74,7 @@ html,
 body {
   min-height: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -109,6 +107,7 @@ pre {
     text-wrap: pretty;
   }
 
+  main,
   [id] {
     scroll-margin-top: 6rem;
   }
@@ -362,9 +361,41 @@ pre {
   font-size: 0.9375rem;
   font-weight: 600;
   text-underline-offset: 5px;
-}
-.product-section-nav a:hover {
   text-decoration: underline;
+  text-decoration-color: #95b8ac;
+}
+.product-section-nav a:hover, .at-text-link:hover {
+  text-decoration-color: currentColor;
+}
+.site-header-desktop-nav > a,
+.site-header-desktop-nav > div > button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.site-header-desktop-nav [data-active="true"],
+.site-header-desktop-nav > a:hover,
+.site-header-desktop-nav button[aria-expanded="true"] {
+  color: rgb(var(--accent));
+  box-shadow: inset 0 -2px currentColor;
+}
+@media (max-height: 30rem), (max-width: 18em) {
+  .site-header.sticky { position: relative; }
+}
+.link-card {
+  position: relative;
+}
+.link-card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.link-card:hover, .link-card:focus-within {
+  border-color: rgb(var(--accent));
+}
+.link-card:hover .at-text-link {
+  text-decoration-color: currentColor;
 }
 .product-feature {
   display: grid;
@@ -1276,10 +1307,14 @@ pre {
   container-name: opny-header;
   container-type: inline-size;
 }
-@container opny-header (max-width: 48em) {
+@container opny-header (max-width: 63em) {
   .site-header .site-header-desktop-nav,
   .site-header .site-header-desktop-actions { display: none; }
   .site-header .site-header-mobile-actions { display: flex; }
+}
+@container opny-header (max-width: 23em) {
+  .site-header-layout { padding-inline: 12px; gap: 8px; }
+  .site-header-menu, .site-header-mobile-cta { padding-inline: 9px; }
 }
 @container opny-header (max-width: 18em) {
   .site-header-layout {

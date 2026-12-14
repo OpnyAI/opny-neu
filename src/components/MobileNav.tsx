@@ -10,7 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { companyCtas, type PrimaryNavigationLink } from "@/config/site";
+import { companyCtas, isNavigationSection, type PrimaryNavigationLink } from "@/config/site";
 
 type MobileNavLink = PrimaryNavigationLink;
 
@@ -37,9 +37,12 @@ export default function MobileNav({
   const [animateIn, setAnimateIn] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const pathname = usePathname();
-  const handleClose = useCallback(() => {
+  const closeMenu = useCallback(() => {
     setOpenGroup(null);
     onClose();
+  }, [onClose]);
+  const handleClose = useCallback(() => {
+    closeMenu();
     window.requestAnimationFrame(() => {
       const trigger = returnFocusRef?.current;
       const target = trigger?.getClientRects().length
@@ -47,7 +50,7 @@ export default function MobileNav({
         : document.querySelector<HTMLElement>(".site-header-brand");
       target?.focus({ preventScroll: true });
     });
-  }, [onClose, returnFocusRef]);
+  }, [closeMenu, returnFocusRef]);
 
   const renderNavLink = (link: MobileNavLink) => {
     const hasItems = "items" in link;
@@ -75,7 +78,7 @@ export default function MobileNav({
               )
             }
             className={`flex min-h-12 w-full items-center justify-between gap-4 px-1 py-4 text-left text-[17px] font-medium transition ${
-              isActive ? "text-text-primary-light" : "text-text-muted-light"
+              isActive ? "text-accent font-semibold" : "text-text-muted-light"
             }`}
           >
             <span>{link.label}</span>
@@ -99,7 +102,7 @@ export default function MobileNav({
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={handleClose}
+                      onClick={closeMenu}
                       aria-current={itemIsActive ? "page" : undefined}
                       className={`block min-h-11 rounded-card px-4 py-3 text-[15px] transition ${
                         itemIsActive
@@ -128,7 +131,7 @@ export default function MobileNav({
 
     if (isExternal) {
       return (
-        <a href={link.href} onClick={handleClose} className={baseClass}>
+        <a href={link.href} onClick={closeMenu} className={baseClass}>
           {link.label}
         </a>
       );
@@ -137,8 +140,8 @@ export default function MobileNav({
     return (
       <Link
         href={link.href}
-        onClick={handleClose}
-        className={baseClass}
+        onClick={closeMenu}
+        className={isNavigationSection(pathname, link) ? baseClass + " bg-[rgb(var(--opny-bg-alt))] font-semibold" : baseClass}
         aria-current={pathname === link.href ? "page" : undefined}
       >
         {link.label}
@@ -309,7 +312,7 @@ export default function MobileNav({
             cta.href.startsWith("http") ? (
               <a
                 href={cta.href}
-                onClick={handleClose}
+                onClick={closeMenu}
                 className="button button-primary w-full"
               >
                 {cta.label}
@@ -318,7 +321,7 @@ export default function MobileNav({
               <Link
                 href={cta.href}
                 prefetch={false}
-                onClick={handleClose}
+                onClick={closeMenu}
                 className="button button-primary w-full"
               >
                 {cta.label}

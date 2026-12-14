@@ -32,7 +32,7 @@ export default function Breadcrumbs({ items }: { items: Breadcrumb[] }) {
                   {item.label}
                 </span>
               ) : (
-                <Link className="transition hover:text-text-primary-light" href={item.href}>
+                <Link className="underline decoration-[rgb(var(--opny-border))] underline-offset-4 hover:text-accent hover:decoration-current" href={item.href}>
                   {item.label}
                 </Link>
               )}

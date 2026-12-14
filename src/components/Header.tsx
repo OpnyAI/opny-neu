@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MobileNav from "@/components/MobileNav";
-import { companyCtas, primaryNavigationLinks } from "@/config/site";
+import { companyCtas, primaryNavigationLinks, standardLinks, isNavigationSection, documentControlGuide } from "@/config/site";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -14,12 +14,9 @@ export default function Header() {
   const isAuthenticTrustPath =
     pathname === "/" ||
     pathname === "/produkte/authentictrust" ||
-    pathname === "/tisax-software" ||
-    pathname === "/iso-27001-software" ||
-    pathname === "/iso-9001-software" ||
-    pathname === "/nis2-software" ||
-    pathname === "/soc-2-software" ||
-    pathname === "/dsgvo-software";
+    pathname.startsWith("/produkte/authentictrust/") ||
+    pathname === documentControlGuide.href ||
+    standardLinks.some(({ href }) => pathname === href);
   const primaryCta =
     pathname === "/kontakt"
       ? { href: "#anfrage", label: "Zur Anfrage" }
@@ -36,14 +33,14 @@ export default function Header() {
   const activeDropdownTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handlePointerDown = (event: MouseEvent) => {
+    const handlePointerDown = (event: PointerEvent) => {
       if (!navRef.current?.contains(event.target as Node)) {
         setActiveDropdown(null);
       }
     };
 
-    document.addEventListener("mousedown", handlePointerDown);
-    return () => document.removeEventListener("mousedown", handlePointerDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, []);
 
   useEffect(() => {
@@ -71,9 +68,9 @@ export default function Header() {
             aria-label="Zur Startseite"
             aria-current={pathname === "/" ? "page" : undefined}
             onClick={(event) => {
-              if (pathname === "/") {
+              if (pathname === "/" && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                 event.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: "instant" });
               }
             }}
           >
@@ -101,10 +98,7 @@ export default function Header() {
                   n.href.startsWith("http") ||
                   n.href.startsWith("mailto:") ||
                   n.href.startsWith("tel:");
-                const isActive =
-                  n.href === "/"
-                    ? pathname === "/"
-                    : pathname === n.href || pathname.startsWith(`${n.href}/`);
+                const isActive = isNavigationSection(pathname, n);
                 const className = `text-sm transition ${
                   isActive
                     ? "text-text-primary-light"
@@ -124,6 +118,8 @@ export default function Header() {
                     key={n.label}
                     href={n.href}
                     className={className}
+                    onClick={() => setActiveDropdown(null)}
+                    data-active={isActive}
                     aria-current={pathname === n.href ? "page" : undefined}
                   >
                     {n.label}
@@ -141,11 +137,9 @@ export default function Header() {
                 <div
                   key={n.label}
                   className="relative"
-                  onMouseEnter={() => setActiveDropdown(n.href)}
-                  onMouseLeave={() => setActiveDropdown(null)}
                   onBlur={(event) => {
                     if (!event.currentTarget.contains(event.relatedTarget)) {
-                      setActiveDropdown(null);
+                      setActiveDropdown((current) => current === n.href ? null : current);
                     }
                   }}
                 >
@@ -154,9 +148,9 @@ export default function Header() {
                       if (isOpen) activeDropdownTriggerRef.current = element;
                     }}
                     type="button"
-                    aria-haspopup="true"
+                    data-active={isActive}
                     aria-expanded={isOpen}
-                    aria-controls={`nav-${n.label.toLowerCase().replaceAll(" ", "-")}`}
+                    aria-controls={`nav-${n.href.replace(/[^a-z0-9]+/gi, "-")}`}
                     className={`inline-flex items-center gap-2 text-sm transition ${
                       isActive
                         ? "text-text-primary-light"
@@ -167,7 +161,6 @@ export default function Header() {
                         current === n.href ? null : n.href,
                       )
                     }
-                    onFocus={() => setActiveDropdown(n.href)}
                   >
                     <span>{n.label}</span>
                     <svg
@@ -187,16 +180,16 @@ export default function Header() {
                   </button>
 
                   <div
-                    id={`nav-${n.label.toLowerCase().replaceAll(" ", "-")}`}
+                    id={`nav-${n.href.replace(/[^a-z0-9]+/gi, "-")}`}
                     aria-hidden={!isOpen}
                     inert={!isOpen}
-                    className={`absolute left-0 top-full pt-4 transition duration-150 ${
+                    className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 transition duration-150 ${
                       isOpen
                         ? "visible translate-y-0 opacity-100"
                         : "invisible -translate-y-1 pointer-events-none opacity-0"
                     }`}
                   >
-                    <div className="min-w-[320px] rounded-card border border-black/[0.08] bg-white p-2 shadow-[0_30px_90px_-50px_rgba(0,0,0,0.45)]">
+                    <div className="w-72 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-card border border-black/[0.08] bg-white p-2 shadow-[0_30px_90px_-50px_rgba(0,0,0,0.45)]">
                       {n.items.map((item) => {
                         const itemIsActive = pathname === item.href;
 

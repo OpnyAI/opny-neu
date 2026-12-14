@@ -24,7 +24,7 @@ export default function StandardsOverview({
       />
       <div className="standards-grid">
         {authenticTrustStandards.map((standard) => (
-          <article className="standard-card" key={standard.name}>
+          <article className="standard-card link-card" key={standard.name}>
             <h3>{standard.name}</h3>
             <p className="standard-type">{standard.type}</p>
             <p className="standard-topic">{standard.topic}</p>

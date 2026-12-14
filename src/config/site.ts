@@ -1,3 +1,5 @@
+import { authenticTrustStandards } from "@/content/authentictrust";
+
 export type ServiceNavigationItem = {
   label: string;
   href: string;
@@ -34,7 +36,17 @@ export const documentControlGuide = {
 
 export const faqOverview = { label: "Fragen und Antworten", href: "/faq" } as const;
 
+const news = { label: "AuthenticTrust News", href: "/produkte/authentictrust/news" };
+const standards = { label: "Normen und Vorgaben", href: "/produkte/authentictrust#standards" };
+export const standardLinks = authenticTrustStandards.map(({ name, href }) => ({ label: name, href }));
+
+export function isNavigationSection(path: string, link: ServiceNavigationItem) {
+  if (link.href === "/produkte/authentictrust" && path.startsWith(news.href)) return false;
+  return path === link.href || path.startsWith(link.href + "/");
+}
+
 export const serviceNavigationLinks: readonly ServiceNavigationItem[] = [
+  { label: "Beratung und Schulung im Überblick", href: "/loesungen" },
   {
     label: "KI-Beratung für Unternehmen",
     href: "/loesungen#beratung",
@@ -59,35 +71,43 @@ export const productNavigationLinks: readonly ServiceNavigationItem[] = [
     href: "/produkte/nodex",
   },
   { label: "Alle Opny-Produkte", href: "/produkte" },
-  { label: "AuthenticTrust News", href: "/produkte/authentictrust/news" },
-  { label: "Normen und Vorgaben", href: "/produkte/authentictrust#standards" },
+  standards,
 ];
 
 export const primaryNavigationLinks: readonly PrimaryNavigationLink[] = [
   { label: "AuthenticTrust", href: "/produkte/authentictrust" },
   { label: "NodeX", href: "/produkte/nodex" },
   {
+    label: "Normen & Vorgaben",
+    href: standards.href,
+    items: [{ ...standards, label: "Alle Normen und Vorgaben" }, ...standardLinks],
+  },
+  {
     label: "Beratung & Schulung",
     href: "/loesungen",
     items: serviceNavigationLinks,
   },
-  faqOverview,
+  { ...news, label: "News" },
+  { ...faqOverview, label: "FAQ" },
   { label: "Über Opny", href: "/ueber-opny" },
 ];
 
 export const footerLinks = {
   products: productNavigationLinks,
-  solutions: serviceNavigationLinks,
+  solutions: [
+    ...serviceNavigationLinks,
+    { label: "Automotive-Zulieferer", href: "/automotive" },
+  ],
+  knowledge: [
+    news,
+    faqOverview,
+    documentControlGuide,
+    { label: "KI im Unternehmen einführen", href: "/wissen/ki-im-unternehmen-einfuehren" },
+  ],
   company: [
     { label: "Startseite", href: "/" },
-    faqOverview,
-    { label: "Für Unternehmen", href: "/loesungen#zielgruppen" },
-    { label: "Automotive-Zulieferer", href: "/automotive" },
-    {
-      label: "Leitfaden: KI im Unternehmen einführen",
-      href: "/wissen/ki-im-unternehmen-einfuehren",
-    },
     { label: "Über Opny", href: "/ueber-opny" },
+    { label: "Für wen wir arbeiten", href: "/loesungen#zielgruppen" },
     { label: "Kontakt", href: "/kontakt" },
   ],
   legal: [

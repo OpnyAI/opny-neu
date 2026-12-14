@@ -28,8 +28,8 @@ export default async function ArticlePage(props: Props) {
   const a = await getArticle(props);
   const next = articles.find(item => item.slug === a.readNext);
   const links = [
-    ["vergleich", "Vergleich"], ["praxis", "Praxis"], ["checkliste", "Checkliste"],
-    ["faq", "Häufige Fragen"], ["quellen", "Quellen"],
+    ["vergleich", "Vergleich"], ["praxis", "Einordnung & Praxis"], ["checkliste", "Checkliste"],
+    ["faq", "Häufige Fragen"], ["quellen", "Originalquellen"],
   ];
   const path = newsPath + "/" + a.slug;
   return (
@@ -133,7 +133,7 @@ export default async function ArticlePage(props: Props) {
               ))}</ul>
             </section>
             <div className="grid gap-3 border-t border-border-subtle-light pt-5">
-              {next && <Link className="at-text-link lg:hidden" href={newsPath + "/" + next.slug}>{next.title} →</Link>}
+              {next && <Link className="at-text-link lg:!hidden" href={newsPath + "/" + next.slug}>{next.title} →</Link>}
               <Link href={newsPath} className="at-text-link">← Alle AuthenticTrust News</Link>
             </div>
           </div>

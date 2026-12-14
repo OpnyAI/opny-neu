@@ -168,10 +168,10 @@ export default function AuthenticTrustPage() {
         secondary={{ href: "#arbeitsweise", label: "Arbeitsweise ansehen" }}
         note="Für Informationssicherheit, Qualität und die Vorbereitung von Prüfungen. Den passenden Umfang und verfügbare Standards klären wir vor dem Einsatz."
         links={[
+          { href: "#standards", label: "Normen & Vorgaben" },
           { href: "#dokumente", label: "Dokumente & Nachweise" },
           { href: "#bewertungen", label: "Bewertungen" },
           { href: "#massnahmen", label: "Risiken & Maßnahmen" },
-          { href: "#standards", label: "Standards & Vorgaben" },
           { href: "#fragen", label: "Fragen" },
         ]}
       >
