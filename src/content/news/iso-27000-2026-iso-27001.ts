@@ -3,6 +3,8 @@ import type { Article } from "../news";
 const article: Article = {
   "slug": "iso-27000-2026-iso-27001",
   "published": "2026-12-14",
+  "category": "ISO 27001",
+  "format": "Fachartikel",
   "topic": "Informationssicherheit",
   "title": "ISO 27000:2026 und ISO 27001 – was gilt für Ihr Audit?",
   "summary": "Die neue ISO/IEC 27000:2026 löst allein keinen Wechsel der Zertifizierungsgrundlage aus. Wenn ein Kunde einen „ISO-27000-Nachweis“ anfordert, sollten Sie zuerst klären, welche Leistung und welchen Standort der Nachweis abdecken soll.",

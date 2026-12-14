@@ -167,13 +167,6 @@ export default function AuthenticTrustPage() {
         }}
         secondary={{ href: "#arbeitsweise", label: "Arbeitsweise ansehen" }}
         note="Für Informationssicherheit, Qualität und die Vorbereitung von Prüfungen. Den passenden Umfang und verfügbare Standards klären wir vor dem Einsatz."
-        links={[
-          { href: "#standards", label: "Normen & Vorgaben" },
-          { href: "#dokumente", label: "Dokumente & Nachweise" },
-          { href: "#bewertungen", label: "Bewertungen" },
-          { href: "#massnahmen", label: "Risiken & Maßnahmen" },
-          { href: "#fragen", label: "Fragen" },
-        ]}
       >
         <MediaStage
           src="/media/authentictrust/authentictrust-dashboard-1600x1000.jpg"
@@ -212,6 +205,11 @@ export default function AuthenticTrustPage() {
             </li>
           ))}
         </ol>
+        <nav aria-label="Funktionen im Detail" className="mt-5 flex flex-wrap gap-x-7">
+          <a className="at-text-link" href="#dokumente">Dokumente &amp; Nachweise</a>
+          <a className="at-text-link" href="#bewertungen">Bewertungen</a>
+          <a className="at-text-link" href="#massnahmen">Risiken &amp; Maßnahmen</a>
+        </nav>
       </Region>
       <StandardsOverview />
       <Region spacing="compact" tone="surface">
@@ -281,6 +279,23 @@ export default function AuthenticTrustPage() {
           </div>
         </div>
       </Region>
+      <Region id="sicherheit" tone="surface" spacing="compact">
+        <SectionIntro eyebrow="Sicherheit und Datenschutz" title="Wo liegen Ihre Daten und wer erhält Zugriff?"
+          text="Das Benutzerhandbuch nennt die EU als Region für den Arbeitsbereich. Den konkreten Hosting-Standort, die Trennung von Kundendaten und die Vereinbarung zur Auftragsverarbeitung klären wir mit Ihrer IT und Ihrem Datenschutzteam vor dem Einsatz." />
+        <div className="mt-7 grid gap-6 md:grid-cols-2">
+          <div className="border-t border-border-subtle-light pt-5">
+            <h3 className="text-xl font-semibold">Berechtigungen im Team</h3>
+            <p className="mt-3 leading-relaxed text-text-muted-light">Legen Sie fest, wer Dokumente bearbeitet, fachlich prüft und freigibt. In der Demo können Sie diese Aufgaben an einem Beispiel aus Ihrem Betrieb durchgehen.</p>
+            <Link href={documentControlGuide.href + "#pruefnachweis"} className="at-text-link mt-3">Beispiel für einen Prüfnachweis →</Link>
+          </div>
+          <div className="border-t border-border-subtle-light pt-5">
+            <h3 className="text-xl font-semibold">Externe Prüfer</h3>
+            <p className="mt-3 leading-relaxed text-text-muted-light">Für den im Handbuch beschriebenen Auditorenzugang erhalten Prüfer zeitlich begrenzten Lesezugriff auf freigegebene Nachweise. Ob dieser Zugang für Ihre Prüfung verfügbar ist, besprechen wir vorab.</p>
+            <Link href={documentControlGuide.href + "#auditorenzugang"} className="at-text-link mt-3">So funktioniert die Einladung →</Link>
+          </div>
+        </div>
+      </Region>
+
       <Region id="einstieg" tone="alt">
         <SectionIntro
           eyebrow="Der Einstieg"
@@ -311,6 +326,14 @@ export default function AuthenticTrustPage() {
               </p>
             </article>
           ))}
+        </div>
+      </Region>
+      <Region id="preise" spacing="compact">
+        <SectionIntro eyebrow="Preise" title="Was kostet AuthenticTrust?"
+          text="Sie erhalten ein individuelles Angebot. Nennen Sie uns die Normen, mit denen Sie arbeiten, die beteiligten Standorte und Ihr nächstes Prüfziel. Gemeinsam klären wir, welche Funktionen und Katalogversionen Sie dafür benötigen und welche Konditionen gelten." />
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link className="button button-primary" prefetch={false} href={companyCtas.authentictrustOffer}>Angebot anfragen</Link>
+          <Link className="at-text-link" href="#standards">Verfügbare Normen ansehen</Link>
         </div>
       </Region>
       <Region id="fragen" tone="surface" className="scroll-mt-20">

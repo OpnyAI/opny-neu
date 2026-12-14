@@ -1,5 +1,6 @@
 export const contactInterests = [
   "AuthenticTrust Demo",
+  "AuthenticTrust Angebot",
   "NodeX Einsatz",
   "KI-Beratung",
   "KI-Schulung",

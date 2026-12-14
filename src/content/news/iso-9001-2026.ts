@@ -3,6 +3,8 @@ import type { Article } from "../news";
 const article: Article = {
   "slug": "iso-9001-2026",
   "published": "2026-12-14",
+  "category": "ISO 9001",
+  "format": "Fachartikel",
   "topic": "Qualitätsmanagement",
   "title": "ISO 9001:2026 – Änderungen und Übergangsfrist bis 2029",
   "summary": "Für Zertifizierungsstellen, die bei der DAkkS akkreditiert sind, endet die Umstellung am 30. September 2029. Ein Beispiel aus der Fertigung zeigt, wie Sie die neuen Anforderungen im Betrieb prüfen.",

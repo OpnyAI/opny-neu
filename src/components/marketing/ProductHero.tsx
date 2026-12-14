@@ -12,7 +12,6 @@ type ProductHeroProps = {
   text: string;
   primary: { href: string; label: string };
   secondary: { href: string; label: string };
-  links?: Array<{ href: string; label: string }>;
   note?: string;
   children: ReactNode;
 };
@@ -26,7 +25,6 @@ export default function ProductHero({
   text,
   primary,
   secondary,
-  links,
   note,
   children,
 }: ProductHeroProps) {
@@ -63,18 +61,6 @@ export default function ProductHero({
         </div>
         <div className="marketing-hero-media">{children}</div>
       </div>
-      {links?.length ? (
-        <nav
-          className="product-section-nav"
-          aria-label={`${name}: Seitenabschnitte`}
-        >
-          {links.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      ) : null}
     </Region>
   );
 }

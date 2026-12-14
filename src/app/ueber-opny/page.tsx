@@ -62,7 +62,7 @@ export default function UeberOpnyPage() {
               </Button>
             </div>
           </div>
-          <aside className="media-stage overflow-hidden bg-white">
+          <aside id="mehmet-catalsakal" className="media-stage overflow-hidden bg-white">
             <Image
               src="/media/opny/mehmet-catalsakal-portrait-1200x1500.jpg"
               alt="Mehmet Catalsakal, Gründer von Opny"

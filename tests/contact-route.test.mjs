@@ -11,6 +11,10 @@ function loadRoute({ failDelivery = false, failConfirmation = false } = {}) {
   const source = ts.transpileModule(fs.readFileSync('src/app/api/nodex-contact/route.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021 },
   }).outputText;
+  const interests = {};
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/contact-interest.ts', 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021 },
+  }).outputText, { exports: interests });
   const exports = {};
   vm.runInNewContext(source, {
     exports,
@@ -18,10 +22,7 @@ function loadRoute({ failDelivery = false, failConfirmation = false } = {}) {
     console: { error() {}, warn() {} },
     require(name) {
       if (name === 'next/server') return { NextResponse: { json: (body, init = {}) => ({ body, status: init.status ?? 200 }) } };
-      if (name === '@/lib/contact-interest') return {
-        contactInterests: ['AuthenticTrust Demo', 'NodeX Einsatz', 'Allgemeine Anfrage'],
-        normalizeContactInterest: value => value === 'TrustArch Demo' ? 'AuthenticTrust Demo' : value,
-      };
+      if (name === '@/lib/contact-interest') return interests;
       if (name === '@/lib/contact-email') return {
         readContactEmailConfig: () => ({ apiKey: 'test-only', to: 'team@example.invalid', from: 'website@example.invalid' }),
         sendResendEmail: async email => { if (failDelivery || (failConfirmation && emails.length === 1)) throw Error('test_provider_failure'); emails.push(email); },
@@ -56,6 +57,12 @@ test('valid demo reaches delivery and confirmation with legacy interest normaliz
   assert.match(emails[0].subject, /AuthenticTrust Demo/);
   assert.equal(emails[0].replyTo, 'demo@example.invalid');
   assert.equal(emails[1].to, 'demo@example.invalid');
+});
+test('offer requests reach the sales team with a distinct subject', async () => {
+  const { post, emails } = loadRoute();
+  const response = await post(request({ interest: 'AuthenticTrust Angebot' }));
+  assert.equal(response.body.leadAccepted, true);
+  assert.match(emails[0].subject, /AuthenticTrust Angebot/);
 });
 test('provider failure does not produce success', async () => {
   const { post } = loadRoute({ failDelivery: true });

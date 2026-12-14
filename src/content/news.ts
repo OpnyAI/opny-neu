@@ -17,6 +17,8 @@ export type Article = {
   published: string;
   updated?: string;
   topic: string;
+  category: string;
+  format: "News" | "Fachartikel" | "Leitfaden";
   title: string;
   summary: string;
   bullets: string[];

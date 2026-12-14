@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import NavigationItem from "./NavigationItem";
+import ProductNavigation from "./ProductNavigation";
 import MobileNav from "@/components/MobileNav";
-import { companyCtas, primaryNavigationLinks, standardLinks, isNavigationSection, documentControlGuide } from "@/config/site";
+import { companyCtas, primaryNavigationLinks, standardLinks, trustBar, nodeBar, isNavigationSection, documentControlGuide } from "@/config/site";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -17,6 +19,8 @@ export default function Header() {
     pathname.startsWith("/produkte/authentictrust/") ||
     pathname === documentControlGuide.href ||
     standardLinks.some(({ href }) => pathname === href);
+  const product = pathname === nodeBar.href ? nodeBar
+    : isAuthenticTrustPath && pathname !== "/" ? trustBar : null;
   const primaryCta =
     pathname === "/kontakt"
       ? { href: "#anfrage", label: "Zur Anfrage" }
@@ -91,46 +95,7 @@ export default function Header() {
             className="site-header-desktop-nav hidden items-center gap-4 font-medium lg:flex xl:gap-7"
           >
             {primaryNavigationLinks.map((n) => {
-              const hasItems = "items" in n;
-
-              if (!hasItems) {
-                const isExternal =
-                  n.href.startsWith("http") ||
-                  n.href.startsWith("mailto:") ||
-                  n.href.startsWith("tel:");
-                const isActive = isNavigationSection(pathname, n);
-                const className = `text-sm transition ${
-                  isActive
-                    ? "text-text-primary-light"
-                    : "text-text-muted-light hover:text-text-primary-light"
-                }`;
-
-                if (isExternal) {
-                  return (
-                    <a key={n.label} href={n.href} className={className}>
-                      {n.label}
-                    </a>
-                  );
-                }
-
-                return (
-                  <Link
-                    key={n.label}
-                    href={n.href}
-                    className={className}
-                    onClick={() => setActiveDropdown(null)}
-                    data-active={isActive}
-                    aria-current={pathname === n.href ? "page" : undefined}
-                  >
-                    {n.label}
-                  </Link>
-                );
-              }
-
-              const isActive =
-                pathname === n.href ||
-                pathname.startsWith(`${n.href}/`) ||
-                n.items.some((item) => pathname === item.href);
+              const isActive = isNavigationSection(pathname, n);
               const isOpen = activeDropdown === n.href;
 
               return (
@@ -183,33 +148,21 @@ export default function Header() {
                     id={`nav-${n.href.replace(/[^a-z0-9]+/gi, "-")}`}
                     aria-hidden={!isOpen}
                     inert={!isOpen}
-                    className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 transition duration-150 ${
-                      isOpen
-                        ? "visible translate-y-0 opacity-100"
-                        : "invisible -translate-y-1 pointer-events-none opacity-0"
-                    }`}
+                    className="site-menu-panel"
+                    data-wide={n.items.length > 5}
                   >
-                    <div className="w-72 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-card border border-black/[0.08] bg-white p-2 shadow-[0_30px_90px_-50px_rgba(0,0,0,0.45)]">
-                      {n.items.map((item) => {
-                        const itemIsActive = pathname === item.href;
-
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            tabIndex={isOpen ? undefined : -1}
-                            aria-current={itemIsActive ? "page" : undefined}
-                            className={`block rounded-card px-4 py-3 text-sm transition ${
-                              itemIsActive
-                                ? "bg-black/[0.04] text-text-primary-light"
-                                : "text-text-muted-light hover:bg-black/[0.03] hover:text-text-primary-light"
-                            }`}
-                            onClick={() => setActiveDropdown(null)}
-                          >
-                            {item.label}
-                          </Link>
-                        );
-                      })}
+                    <div className="site-menu-list">
+                      {n.items.map(item => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          aria-current={pathname === item.href ? "page" : undefined}
+                          className="site-menu-item"
+                          onClick={() => setActiveDropdown(null)}
+                        >
+                          <NavigationItem item={item} />
+                        </Link>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -254,6 +207,7 @@ export default function Header() {
             </button>
           </div>
         </div>
+        {product && <ProductNavigation key={pathname} product={product} path={pathname} />}
       </header>
 
       <MobileNav

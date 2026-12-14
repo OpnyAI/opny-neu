@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Region from "@/components/Region";
 import ProductHero from "@/components/marketing/ProductHero";
 import SectionIntro from "@/components/marketing/SectionIntro";
@@ -149,10 +150,6 @@ export default function NodeXPage() {
         }}
         secondary={{ href: "#kontrollmodell", label: "Arbeitsweise ansehen" }}
         note="Modelle, Datenwege und Betriebsform werden passend zu Ihrer Systemumgebung festgelegt."
-        links={[
-          { href: "#produktvideo", label: "Produkteinblick" },
-          { href: "#kontrollmodell", label: "Funktionsweise" },
-        ]}
       >
         <div id="produktvideo" className="scroll-mt-24">
           <NodeXPreview compact autoPlay />
@@ -225,7 +222,7 @@ export default function NodeXPage() {
         </div>
       </Region>
 
-      <Region tone="alt">
+      <Region id="datenschutz" tone="alt">
         <SectionIntro
           eyebrow="Im Produkteinblick gezeigt"
           title="Sensible Angaben schützen, bevor eine Anfrage das Unternehmen verlässt."
@@ -268,6 +265,12 @@ export default function NodeXPage() {
       </Region>
 
       <CustomerVoice />
+
+      <Region id="preise" tone="alt" spacing="compact">
+        <SectionIntro eyebrow="Preise" title="Was kostet NodeX für Ihr Team?"
+          text="Welche Modelle möchten Sie einsetzen, wer benötigt Zugang und welche Daten dürfen die Systeme verarbeiten? Anhand eines konkreten Beispiels besprechen wir die passende Betriebsform und die Konditionen. Fragen Sie dabei auch, welche Kosten für den Modellbetrieb anfallen." />
+        <Link className="at-text-link mt-4" href={companyCtas.nodexInquiry}>Einsatz und Kosten besprechen →</Link>
+      </Region>
 
       <Region id="fragen" className="scroll-mt-20">
         <SectionIntro eyebrow="FAQ" title="Entscheidungsfragen zu NodeX" />

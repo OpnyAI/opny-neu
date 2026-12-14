@@ -23,6 +23,7 @@ export default async function KontaktPage({
   const initialInterest =
     typeof params.interesse === "string" ? params.interesse : undefined;
 
+  const isOffer = initialInterest === "AuthenticTrust Angebot";
   const isDemo =
     normalizeContactInterest(initialInterest ?? "") === "AuthenticTrust Demo";
 
@@ -49,15 +50,15 @@ export default async function KontaktPage({
         />
         <div className="mt-8 max-w-4xl">
           <div className="eyebrow">
-            {isDemo ? "AuthenticTrust von Opny" : "Kontakt"}
+            {isDemo || isOffer ? "AuthenticTrust von Opny" : "Kontakt"}
           </div>
           <h1 className="display-lg mt-5 text-text-primary-light">
-            {isDemo
+            {isOffer ? "Angebot für AuthenticTrust anfragen" : isDemo
               ? "AuthenticTrust-Demo anfragen"
               : "Demo oder Erstgespräch anfragen"}
           </h1>
           <p className="lead-copy mt-6 max-w-[68ch]">
-            {isDemo
+            {isOffer ? "Damit Sie Ihren Aufwand planen können, klären wir mit Ihnen den Leistungsumfang und die Konditionen." : isDemo
               ? "Sehen Sie, wie Anforderungen, Dokumente, Nachweise und Maßnahmen in AuthenticTrust zusammenkommen. Gemeinsam klären wir, ob die Software zu Ihren Anforderungen passt."
               : "Beschreiben Sie kurz Ausgangslage und Interesse. Wir ordnen ein, ob AuthenticTrust, NodeX, Beratung oder Schulung der passende nächste Schritt ist."}
           </p>
@@ -98,16 +99,16 @@ export default async function KontaktPage({
           <div>
             <div className="eyebrow">Anfrage</div>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-text-primary-light md:text-4xl">
-              {isDemo
+              {isOffer ? "Ihr Angebot für AuthenticTrust" : isDemo
                 ? "Ihr Weg zur persönlichen Demo."
                 : "Worum geht es bei Ihnen?"}
             </h2>
             <p className="mt-4 leading-relaxed text-text-muted-light">
-              {isDemo
+              {isOffer ? "Welche Normen und Standorte sollen berücksichtigt werden? Wenn bereits ein Audit geplant ist, nennen Sie uns gerne den Termin." : isDemo
                 ? "Ein paar Kontaktdaten reichen für die Anfrage. Wenn Sie möchten, beschreiben Sie kurz Ihre aktuelle Ablage oder eine anstehende Prüfung."
                 : "Hilfreich sind Ihre Ausgangslage, betroffene Prozesse und die verantwortlichen Bereiche."}
             </p>
-            {isDemo ? (
+            {isOffer ? null : isDemo ? (
               <ol className="mt-6 list-decimal space-y-4 pl-5 leading-relaxed text-text-muted-light">
                 <li>Demo mit Ihren Kontaktdaten anfragen.</li>
                 <li>
@@ -122,7 +123,7 @@ export default async function KontaktPage({
                 <li>Beratung und Schulung: KI im Arbeitsalltag einsetzen</li>
               </ul>
             )}
-            {isDemo ? (
+            {isDemo || isOffer ? (
               <p className="mt-6 text-sm leading-relaxed text-text-muted-light">
                 Mit der Anfrage bestellen Sie keine Software. Den konkreten
                 Einsatz und die Konditionen klären wir gemeinsam.

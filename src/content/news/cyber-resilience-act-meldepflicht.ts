@@ -3,6 +3,8 @@ import type { Article } from "../news";
 const article: Article = {
   "slug": "cyber-resilience-act-meldepflicht",
   "published": "2026-12-14",
+  "category": "Cyber Resilience Act",
+  "format": "Fachartikel",
   "topic": "Produktsicherheit",
   "title": "Cyber Resilience Act – was Hersteller wann melden müssen",
   "summary": "Seit dem 11. September 2026 müssen Hersteller bestimmte Sicherheitsprobleme ihrer Produkte in der EU melden. Für die ersten beiden Meldungen zählen Stunden. Beim Abschlussbericht entscheidet die Art des Falls darüber, wann die Frist beginnt.",

@@ -3,6 +3,8 @@ import type { Article } from "../news";
 const article: Article = {
   "slug": "nis2-registrierung",
   "published": "2026-12-14",
+  "category": "NIS2",
+  "format": "Fachartikel",
   "topic": "Geschäftsführung",
   "title": "NIS2-Registrierung beim BSI – wer muss sich wann anmelden?",
   "summary": "Die Dreimonatsfrist läuft grundsätzlich ab dem Zeitpunkt, an dem Ihre Einrichtung erstmals oder erneut die gesetzlichen Voraussetzungen erfüllt. So prüfen Sie Tätigkeit, Unternehmensgröße und Meldeweg für Deutschland.",

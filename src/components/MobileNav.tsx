@@ -7,6 +7,7 @@ import {
   useState,
   type RefObject,
 } from "react";
+import NavigationItem from "./NavigationItem";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -53,99 +54,28 @@ export default function MobileNav({
   }, [closeMenu, returnFocusRef]);
 
   const renderNavLink = (link: MobileNavLink) => {
-    const hasItems = "items" in link;
-
-    if (hasItems) {
-      const isActive =
-        pathname === link.href ||
-        pathname.startsWith(`${link.href}/`) ||
-        link.items.some((item) => pathname === item.href);
-      const groupIsOpen =
-        openGroup === link.href || (openGroup === null && isActive);
-      const panelId = `mobile-nav-${link.href.replace(/[^a-z0-9]+/gi, "-")}`;
-
-      return (
-        <div className="border-b border-border-subtle-light/15">
-          <button
-            type="button"
-            aria-expanded={groupIsOpen}
-            aria-controls={panelId}
-            onClick={() =>
-              setOpenGroup((current) =>
-                current === link.href || (current === null && isActive)
-                  ? ""
-                  : link.href,
-              )
-            }
-            className={`flex min-h-12 w-full items-center justify-between gap-4 px-1 py-4 text-left text-[17px] font-medium transition ${
-              isActive ? "text-accent font-semibold" : "text-text-muted-light"
-            }`}
-          >
-            <span>{link.label}</span>
-            <span
-              aria-hidden="true"
-              className={`text-lg leading-none text-text-secondary-light transition-transform ${
-                groupIsOpen ? "rotate-45" : ""
-              }`}
-            >
-              +
-            </span>
-          </button>
-
-          {groupIsOpen ? (
-            <div id={panelId}>
-              <div className="pb-3 pl-4">
-                {link.items.map((item) => {
-                  const itemIsActive = pathname === item.href;
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeMenu}
-                      aria-current={itemIsActive ? "page" : undefined}
-                      className={`block min-h-11 rounded-card px-4 py-3 text-[15px] transition ${
-                        itemIsActive
-                          ? "bg-black/[0.04] text-text-primary-light"
-                          : "text-text-muted-light hover:bg-black/[0.03] hover:text-text-primary-light"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          ) : null}
-        </div>
-      );
-    }
-
-    const isExternal =
-      link.href.startsWith("http") ||
-      link.href.startsWith("mailto:") ||
-      link.href.startsWith("tel:");
-
-    const baseClass =
-      "block min-h-12 border-b border-border-subtle-light/15 px-1 py-4 text-[17px] font-medium text-text-primary-light transition hover:text-text-secondary-light";
-
-    if (isExternal) {
-      return (
-        <a href={link.href} onClick={closeMenu} className={baseClass}>
-          {link.label}
-        </a>
-      );
-    }
+    const isActive = isNavigationSection(pathname, link);
+    const groupIsOpen = openGroup === link.href;
+    const panelId = `mobile-nav-${link.href.replace(/[^a-z0-9]+/gi, "-")}`;
 
     return (
-      <Link
-        href={link.href}
-        onClick={closeMenu}
-        className={isNavigationSection(pathname, link) ? baseClass + " bg-[rgb(var(--opny-bg-alt))] font-semibold" : baseClass}
-        aria-current={pathname === link.href ? "page" : undefined}
-      >
-        {link.label}
-      </Link>
+      <div className="border-b border-border-subtle-light">
+        <button type="button" aria-expanded={groupIsOpen} aria-controls={panelId}
+          onClick={() => setOpenGroup(groupIsOpen ? null : link.href)}
+          className={`flex min-h-12 w-full items-center justify-between gap-4 px-1 py-4 text-left text-[17px] font-medium ${isActive ? "text-accent font-semibold" : "text-text-primary-light"}`}>
+          {link.label}
+          <span aria-hidden="true" className="text-xl text-accent">{groupIsOpen ? "−" : "+"}</span>
+        </button>
+        <div id={panelId} hidden={!groupIsOpen} className="pb-3">
+          {link.items.map(item => (
+            <Link key={item.href} href={item.href} onClick={closeMenu}
+              aria-current={pathname === item.href ? "page" : undefined}
+              className="site-menu-item">
+              <NavigationItem item={item} />
+            </Link>
+          ))}
+        </div>
+      </div>
     );
   };
 

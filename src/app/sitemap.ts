@@ -50,7 +50,7 @@ const pages = [
   },
   {
     path: "/produkte/nodex",
-    lastModified: authenticTrustContentDate,
+    lastModified: "2026-12-14",
     images: [`${baseUrl}/media/nodex/marketing-opny-nodex-poster.jpg`],
     videos: [
       {
@@ -81,13 +81,13 @@ const pages = [
     lastModified: authenticTrustContentDate,
   },
   { path: documentControlGuide.href, lastModified: "2026-12-04" },
-  { path: faqOverview.href, lastModified: "2026-12-04" },
+  { path: faqOverview.href, lastModified: "2026-12-14" },
   {
     path: "/ueber-opny",
     lastModified: authenticTrustContentDate,
     images: [`${baseUrl}/media/opny/mehmet-catalsakal-founder-about-web.jpg`],
   },
-  { path: "/kontakt", lastModified: "2026-11-23" },
+  { path: "/kontakt", lastModified: "2026-12-14" },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

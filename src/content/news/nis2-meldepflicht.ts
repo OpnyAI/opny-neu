@@ -3,6 +3,8 @@ import type { Article } from "../news";
 const article: Article = {
   "slug": "nis2-meldepflicht",
   "published": "2026-12-14",
+  "category": "NIS2",
+  "format": "Fachartikel",
   "topic": "Informationssicherheit",
   "title": "NIS2-Meldepflicht – was innerhalb von 24 und 72 Stunden zählt",
   "summary": "Bei einem erheblichen Sicherheitsvorfall laufen beide Fristen ab Kenntnis parallel. Wichtige und besonders wichtige Einrichtungen in Deutschland müssen im Regelfall unverzüglich handeln. Ein Freitagsbeispiel zeigt, welche Angaben wann vorliegen müssen.",

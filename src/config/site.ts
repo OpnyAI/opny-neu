@@ -3,18 +3,15 @@ import { authenticTrustStandards } from "@/content/authentictrust";
 export type ServiceNavigationItem = {
   label: string;
   href: string;
+  icon: "shield" | "nodes" | "person" | "check" | "grid" | "book" | "dialog" | "factory" | "paper";
+  detail?: string;
 };
 
-export type PrimaryNavigationLink =
-  | {
-      label: string;
-      href: string;
-    }
-  | {
-      label: string;
-      href: string;
-      items: readonly ServiceNavigationItem[];
-    };
+export type PrimaryNavigationLink = {
+  label: string;
+  href: string;
+  items: readonly ServiceNavigationItem[];
+};
 
 export const companyEmail = "info@opny.ai";
 export const companyPhone = "+49 1511 1956479";
@@ -22,6 +19,7 @@ export const companyPhoneHref = "tel:+4915111956479";
 
 export const companyCtas = {
   generalInquiry: "/kontakt?interesse=Allgemeine%20Anfrage#anfrage",
+  authentictrustOffer: "/kontakt?interesse=AuthenticTrust%20Angebot#anfrage",
   authentictrustDemo: "/kontakt?interesse=AuthenticTrust%20Demo#anfrage",
   nodexInquiry: "/kontakt?interesse=NodeX%20Einsatz#anfrage",
   consultingInquiry: "/kontakt?interesse=KI-Beratung#anfrage",
@@ -36,79 +34,108 @@ export const documentControlGuide = {
 
 export const faqOverview = { label: "Fragen und Antworten", href: "/faq" } as const;
 
-const news = { label: "AuthenticTrust News", href: "/produkte/authentictrust/news" };
+const news = { label: "News & Fachartikel", href: "/produkte/authentictrust/news" };
 const standards = { label: "Normen und Vorgaben", href: "/produkte/authentictrust#standards" };
-export const standardLinks = authenticTrustStandards.map(({ name, href }) => ({ label: name, href }));
+const automotive = { label: "Automotive", href: "/automotive" };
+const kiGuide = { label: "KI im Unternehmen einführen", href: "/wissen/ki-im-unternehmen-einfuehren" };
+const company = { label: "Über Opny", href: "/ueber-opny" };
+const contact = { label: "Kontakt", href: "/kontakt" };
+const comparison = { label: "Produkte vergleichen", href: "/produkte" };
+const trust = "/produkte/authentictrust";
+const node = "/produkte/nodex";
 
-export function isNavigationSection(path: string, link: ServiceNavigationItem) {
-  if (link.href === "/produkte/authentictrust" && path.startsWith(news.href)) return false;
-  return path === link.href || path.startsWith(link.href + "/");
-}
+export const standardLinks = authenticTrustStandards.map(({ name, href, topic }) => ({
+  label: name, href, detail: topic, icon: "check" as const,
+}));
 
-export const serviceNavigationLinks: readonly ServiceNavigationItem[] = [
-  { label: "Beratung und Schulung im Überblick", href: "/loesungen" },
-  {
-    label: "KI-Beratung für Unternehmen",
-    href: "/loesungen#beratung",
-  },
-  {
-    label: "KI-Schulungen für Teams",
-    href: "/loesungen#schulungen",
-  },
-  {
-    label: "Regeln für KI-Nutzung",
-    href: "/loesungen#governance",
-  },
-];
-
-export const productNavigationLinks: readonly ServiceNavigationItem[] = [
-  {
-    label: "AuthenticTrust · Compliance-Software",
-    href: "/produkte/authentictrust",
-  },
-  {
-    label: "NodeX · kontrollierte KI-Nutzung",
-    href: "/produkte/nodex",
-  },
-  { label: "Alle Opny-Produkte", href: "/produkte" },
-  standards,
-];
+const consulting = [
+  { label: "KI-Beratung", href: "/loesungen#beratung", icon: "dialog", detail: "Passende Anwendungen auswählen" },
+  { label: "KI-Schulungen", href: "/loesungen#schulungen", icon: "book", detail: "Teams für den Alltag schulen" },
+  { label: "KI-Governance", href: "/loesungen#governance", icon: "shield", detail: "Regeln für den KI-Einsatz festlegen" },
+  { label: "Alle Leistungen", href: "/loesungen", icon: "grid" },
+] as const;
 
 export const primaryNavigationLinks: readonly PrimaryNavigationLink[] = [
-  { label: "AuthenticTrust", href: "/produkte/authentictrust" },
-  { label: "NodeX", href: "/produkte/nodex" },
   {
-    label: "Normen & Vorgaben",
-    href: standards.href,
-    items: [{ ...standards, label: "Alle Normen und Vorgaben" }, ...standardLinks],
+    label: "Produkte", href: "/produkte",
+    items: [
+      { label: "AuthenticTrust", href: trust, icon: "shield", detail: "Compliance organisieren und Audits vorbereiten" },
+      { label: "NodeX", href: node, icon: "nodes", detail: "KI-Zugänge, Daten und Nutzung steuern" },
+      { ...comparison, icon: "grid" },
+    ],
   },
   {
-    label: "Beratung & Schulung",
-    href: "/loesungen",
-    items: serviceNavigationLinks,
+    label: "Lösungen", href: standards.href,
+    items: [
+      ...standardLinks,
+      { ...automotive, icon: "factory", detail: "KI für Automobilzulieferer" },
+      { ...standards, label: "Alle Normen im Überblick", icon: "grid" },
+    ],
   },
-  { ...news, label: "News" },
-  { ...faqOverview, label: "FAQ" },
-  { label: "Über Opny", href: "/ueber-opny" },
+  { label: "Beratung & Schulung", href: "/loesungen", items: consulting },
+  {
+    label: "Wissen", href: "/wissen",
+    items: [
+      { ...news, icon: "paper", detail: "Aktuelles zu Normen und Prüfungen" },
+      { label: "Leitfäden", href: news.href + "?format=Leitfaden", icon: "book", detail: "Schritt für Schritt zur Umsetzung" },
+      { ...faqOverview, label: "Häufige Fragen (FAQ)", icon: "dialog", detail: "Produkte, Normen und KI-Einsatz" },
+      { ...documentControlGuide, icon: "check", detail: "Prüfungen und Freigaben belegen" },
+    ],
+  },
+  {
+    label: "Über Opny", href: company.href,
+    items: [
+      { ...company, label: "Das Unternehmen", icon: "factory", detail: "Was Opny entwickelt" },
+      { label: "Ihr Ansprechpartner", href: company.href + "#mehmet-catalsakal", icon: "person", detail: "Mehmet Catalsakal, Gründer von Opny" },
+      { ...contact, icon: "dialog", detail: "E-Mail, Telefon und Anfrageformular" },
+    ],
+  },
 ];
 
+export function isNavigationSection(path: string, group: PrimaryNavigationLink) {
+  if (path === news.href || path.startsWith(news.href + "/")) return group.href === "/wissen";
+  if (path.startsWith("/ki-governance")) return group.href === "/loesungen";
+  return path === group.href || path.startsWith(group.href + "/") ||
+    group.items.some(item => item.href === path);
+}
+
+export const trustBar = {
+  name: "AuthenticTrust", href: trust,
+  items: [
+    { label: "Überblick", href: trust },
+    { label: "Funktionen", href: trust + "#arbeitsweise" },
+    { label: "Normen", href: standards.href },
+    { label: "Sicherheit", href: trust + "#sicherheit" },
+    { label: "Preise", href: trust + "#preise" },
+    { label: "FAQ", href: trust + "#fragen" },
+    { label: "News", href: news.href },
+  ],
+};
+
+export const nodeBar = {
+  name: "NodeX", href: node,
+  items: [
+    { label: "Überblick", href: node },
+    { label: "Produktvideo", href: node + "#produktvideo" },
+    { label: "Funktionen", href: node + "#kontrollmodell" },
+    { label: "Datenschutz", href: node + "#datenschutz" },
+    { label: "Kundenstimmen", href: node + "#customer-voice-title" },
+    { label: "Preise", href: node + "#preise" },
+    { label: "FAQ", href: node + "#fragen" },
+  ],
+};
+
 export const footerLinks = {
-  products: productNavigationLinks,
-  solutions: [
-    ...serviceNavigationLinks,
-    { label: "Automotive-Zulieferer", href: "/automotive" },
+  products: [
+    { label: "AuthenticTrust · Compliance-Software", href: trust },
+    { label: "NodeX · kontrollierte KI-Nutzung", href: node },
+    comparison, standards,
   ],
-  knowledge: [
-    news,
-    faqOverview,
-    documentControlGuide,
-    { label: "KI im Unternehmen einführen", href: "/wissen/ki-im-unternehmen-einfuehren" },
-  ],
+  solutions: [...consulting, automotive],
+  knowledge: [news, faqOverview, documentControlGuide, kiGuide],
   company: [
-    { label: "Startseite", href: "/" },
-    { label: "Über Opny", href: "/ueber-opny" },
-    { label: "Für wen wir arbeiten", href: "/loesungen#zielgruppen" },
-    { label: "Kontakt", href: "/kontakt" },
+    { label: "Startseite", href: "/" }, company,
+    { label: "Für wen wir arbeiten", href: "/loesungen#zielgruppen" }, contact,
   ],
   legal: [
     { label: "Impressum", href: "/impressum" },

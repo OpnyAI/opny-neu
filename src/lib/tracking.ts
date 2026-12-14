@@ -96,7 +96,7 @@ function context() {
   };
 }
 export function productForInterest(value: string): Params["product"] {
-  if (value === "AuthenticTrust Demo") return "authentictrust";
+  if (value === "AuthenticTrust Demo" || value === "AuthenticTrust Angebot") return "authentictrust";
   if (value === "NodeX Einsatz") return "nodex";
   return ["KI-Beratung", "KI-Schulung", "KI-Governance-Check"].includes(value)
     ? "services"

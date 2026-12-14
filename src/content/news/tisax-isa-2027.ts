@@ -3,6 +3,8 @@ import type { Article } from "../news";
 const article: Article = {
   "slug": "tisax-isa-2027",
   "published": "2026-12-14",
+  "category": "TISAX",
+  "format": "Fachartikel",
   "topic": "Automobilindustrie",
   "title": "TISAX 2027 – was sich mit ISA 2027 für Zulieferer ändert",
   "summary": "Ab 1. Januar 2027 gilt für neu beauftragte TISAX-Prüfungen ISA 2027. Für Zulieferer lohnt sich vor allem ein Blick auf externe Dienstleister und den Verbleib von Prototypen.",
