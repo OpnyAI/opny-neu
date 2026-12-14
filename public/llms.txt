@@ -8,6 +8,8 @@ AuthenticTrust und NodeX sind getrennte Produkte der Dachmarke Opny. Beratung un
 
 ## Zentrale Seiten
 
+- [AuthenticTrust News](https://www.opny.ai/produkte/authentictrust/news) – Meldungen und Praxisbeispiele zu TISAX, ISO-Normen und Meldepflichten mit Originalquellen
+
 - [Startseite](https://www.opny.ai/): AuthenticTrust: Dokumente und Nachweise im Griff, Aufgaben klar verteilt; Produktansichten, Ablauf und Demo-Anfrage
 - [Automotive-Branchenlösung](https://www.opny.ai/automotive): Kontrollierte KI-Einführung für Automobilzulieferer und Automotive-Lieferanten
 - [KI-Governance Automotive](https://www.opny.ai/ki-governance-automotive): Inventar, Rollen, Richtlinien, Freigaben, technische Kontrollen und Nachweise

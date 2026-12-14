@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { documentControlGuide, faqOverview } from "@/config/site";
 import { getStandardPage, standardPages, type StandardPageId } from "@/content/standard-pages";
+import { articles, newsModified, newsPath } from "@/content/news";
 
 const baseUrl = "https://www.opny.ai";
 const relaunchDate = "2026-07-29";
 const authenticTrustContentDate = "2026-11-23";
 const pages = [
+  { path: newsPath, lastModified: newsModified },
+  ...articles.map(a => ({ path: newsPath + "/" + a.slug, lastModified: a.updated ?? a.published })),
   {
     path: "/",
     lastModified: "2026-12-04",
@@ -37,7 +40,7 @@ const pages = [
   }),
   {
     path: "/produkte/authentictrust",
-    lastModified: "2026-12-04",
+    lastModified: "2026-12-14",
     images: [
       `${baseUrl}/media/authentictrust/authentictrust-dashboard-1600x1000.jpg`,
       `${baseUrl}/media/authentictrust/authentictrust-documents-evidence-1600x1000.jpg`,
@@ -91,7 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map((page) => ({
     url: `${baseUrl}${page.path}`,
     lastModified: "lastModified" in page ? page.lastModified : relaunchDate,
-    ...("images" in page ? { images: [...page.images] } : {}),
-    ...("videos" in page ? { videos: [...page.videos] } : {}),
+    ...("images" in page && page.images ? { images: [...page.images] } : {}),
+    ...("videos" in page && page.videos ? { videos: [...page.videos] } : {}),
   }));
 }

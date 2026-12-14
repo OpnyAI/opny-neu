@@ -214,6 +214,11 @@ export default function AuthenticTrustPage() {
         </ol>
       </Region>
       <StandardsOverview />
+      <Region spacing="compact" tone="surface">
+        <h2 className="text-3xl font-semibold">AuthenticTrust News</h2>
+        <p className="mb-4 mt-3 max-w-2xl text-lg">Welche Prüfkataloge, Normen und Meldefristen ändern sich? Lesen Sie, was das für Ihre nächste Prüfung oder Entscheidung bedeutet.</p>
+        <Link className="at-text-link" href="/produkte/authentictrust/news">Aktuelles zu TISAX, ISO und NIS2 →</Link>
+      </Region>
       {features.map((feature, index) => (
         <Region
           key={feature.id}

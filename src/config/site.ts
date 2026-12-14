@@ -59,6 +59,7 @@ export const productNavigationLinks: readonly ServiceNavigationItem[] = [
     href: "/produkte/nodex",
   },
   { label: "Alle Opny-Produkte", href: "/produkte" },
+  { label: "AuthenticTrust News", href: "/produkte/authentictrust/news" },
   { label: "Normen und Vorgaben", href: "/produkte/authentictrust#standards" },
 ];
 
